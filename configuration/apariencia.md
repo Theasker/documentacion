@@ -1,4 +1,30 @@
+
+
 # Apariencia
+
+## Cambios de “Page Decorations” de Silverbullet
+```space-style
+/* Style page links */
+a.christmas-decoration {
+  background-color: #b4e46e;
+}
+
+/* Style main editor components */
+body.christmas-decoration #sb-top {
+  background-color: #b4e46e;
+}
+
+/* Style auto complete items */
+.cm-tooltip-autocomplete li.christmas-decoration {
+  background-color: #b4e46e;
+}
+
+/* Style page picker item */
+.sb-result-list .sb-option.christmas-decoration {
+  background-color: #b4e46e;
+}
+
+```
 
 ## Definición de variables CSS
 ```space-style

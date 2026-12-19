@@ -4,6 +4,27 @@ Esta guía documenta el proceso de configuración de ZFS en un entorno Linux (De
 
 ---
 
+```text
+  [ Datasets (Sistemas de archivos) ]   [ ZVOLs (Volúmenes de bloques/VMs) ]
+                    ▲                                   ▲
+                    └─────────────────┬─────────────────┘
+                                      │
+                        [ ZPOOL (Pool de almacenamiento) ]
+                       (Suma espacio y reparte datos/striping)
+                                      ▲
+                    ┌─────────────────┴─────────────────┐
+                    │                                   │
+             [ VDEV 1 (RAIDZ1) ]                 [ VDEV 2 (Mirror) ]
+            (Aporta redundancia)                (Aporta redundancia)
+                    ▲                                   ▲
+           ┌────────┼────────┐                 ┌────────┴────────┐
+        [Disco]  [Disco]  [Disco]           [Disco]           [Disco]
+
+
+```
+
+---
+
 ## 1. Instalación y Preparación del Sistema
 
 ZFS no se incluye en el kernel de Debian por motivos de licencia (CDDL). Se instala vía **DKMS** (compilación automática del módulo para tu kernel).
